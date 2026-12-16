@@ -1,0 +1,79 @@
+name: Import release assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: true
+        type: string
+      title:
+        description: Release title
+        required: true
+        type: string
+      body:
+        description: Release notes
+        required: false
+        type: string
+        default: ''
+      assets:
+        description: JSON list of objects with name, url and optional zip flag
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download the files
+        env:
+          ASSETS: ${{ inputs.assets }}
+        run: |
+          node --input-type=module <<'EOF'
+          import { createWriteStream, mkdirSync, rmSync } from 'node:fs';
+          import { Readable } from 'node:stream';
+          import { pipeline } from 'node:stream/promises';
+          import { execFileSync } from 'node:child_process';
+
+          const assets = JSON.parse(process.env.ASSETS ?? '[]');
+          if (!Array.isArray(assets) || assets.length === 0) throw new Error('No assets were given.');
+          mkdirSync('dist', { recursive: true });
+          mkdirSync('tmp', { recursive: true });
+          for (const item of assets) {
+            const name = String(item.name ?? '');
+            if (!/^[A-Za-z0-9._-]+$/.test(name)) throw new Error(`Bad asset name: ${name}`);
+            const response = await fetch(String(item.url), { redirect: 'follow' });
+            if (!response.ok || response.body === null) {
+              throw new Error(`Cannot download ${name}: HTTP ${response.status}`);
+            }
+            const target = item.zip === true ? `tmp/${name}.zip` : `dist/${name}`;
+            await pipeline(Readable.fromWeb(response.body), createWriteStream(target));
+            if (item.zip === true) {
+              execFileSync('unzip', ['-o', '-j', target, '-d', 'dist'], { stdio: 'inherit' });
+              rmSync(target, { force: true });
+            }
+          }
+          console.log('Downloaded the release files.');
+          EOF
+          ls -l dist
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          TITLE: ${{ inputs.title }}
+          BODY: ${{ inputs.body }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* --title "$TITLE" --latest --notes "$BODY"
+          fi
