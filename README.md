@@ -8,12 +8,12 @@ Auralis is closed-source software by LUDUS Software LLC. This repository holds o
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| Windows 10/11 (x64) | [Auralis-2.1.0-win-x64.exe](https://github.com/donovansteitz-jpg/Auralis-releases/releases/latest/download/Auralis-2.1.0-win-x64.exe) | Installer for Intel and AMD PCs |
-| Windows 11 (arm64) | [Auralis-2.1.0-win-arm64.exe](https://github.com/donovansteitz-jpg/Auralis-releases/releases/latest/download/Auralis-2.1.0-win-arm64.exe) | Installer for Windows on ARM PCs |
-| macOS (Apple silicon) | [Auralis-2.1.0-mac-arm64.dmg](https://github.com/donovansteitz-jpg/Auralis-releases/releases/latest/download/Auralis-2.1.0-mac-arm64.dmg) | For M1, M2, M3 and M4 |
-| macOS (Intel) | [Auralis-2.1.0-mac-x64.dmg](https://github.com/donovansteitz-jpg/Auralis-releases/releases/latest/download/Auralis-2.1.0-mac-x64.dmg) | For Intel Macs |
-| Linux (x64) | [Auralis-2.1.0-linux-x86_64.AppImage](https://github.com/donovansteitz-jpg/Auralis-releases/releases/latest/download/Auralis-2.1.0-linux-x86_64.AppImage) | AppImage for Intel and AMD PCs |
-| Linux (arm64) | [Auralis-2.1.0-linux-arm64.AppImage](https://github.com/donovansteitz-jpg/Auralis-releases/releases/latest/download/Auralis-2.1.0-linux-arm64.AppImage) | AppImage for ARM PCs |
+| Windows 10/11 (x64) | [Auralis-2.2.0-win-x64.exe](https://github.com/donovansteitz-jpg/Auralis-releases/releases/latest/download/Auralis-2.2.0-win-x64.exe) | Installer for Intel and AMD PCs |
+| Windows 11 (arm64) | [Auralis-2.2.0-win-arm64.exe](https://github.com/donovansteitz-jpg/Auralis-releases/releases/latest/download/Auralis-2.2.0-win-arm64.exe) | Installer for Windows on ARM PCs |
+| macOS (Apple silicon) | [Auralis-2.2.0-mac-arm64.dmg](https://github.com/donovansteitz-jpg/Auralis-releases/releases/latest/download/Auralis-2.2.0-mac-arm64.dmg) | For M1, M2, M3 and M4 |
+| macOS (Intel) | [Auralis-2.2.0-mac-x64.dmg](https://github.com/donovansteitz-jpg/Auralis-releases/releases/latest/download/Auralis-2.2.0-mac-x64.dmg) | For Intel Macs |
+| Linux (x64) | [Auralis-2.2.0-linux-x86_64.AppImage](https://github.com/donovansteitz-jpg/Auralis-releases/releases/latest/download/Auralis-2.2.0-linux-x86_64.AppImage) | AppImage for Intel and AMD PCs |
+| Linux (arm64) | [Auralis-2.2.0-linux-arm64.AppImage](https://github.com/donovansteitz-jpg/Auralis-releases/releases/latest/download/Auralis-2.2.0-linux-arm64.AppImage) | AppImage for ARM PCs |
 
 All files are on the [Releases page](https://github.com/donovansteitz-jpg/Auralis-releases/releases/latest). Older installers remain there too.
 
@@ -34,8 +34,8 @@ All files are on the [Releases page](https://github.com/donovansteitz-jpg/Aurali
 ### Linux
 
 1. Download the `.AppImage` file for your PC: `x86_64` for Intel and AMD, or `arm64` for ARM.
-2. Make it executable: `chmod +x Auralis-2.1.0-linux-x86_64.AppImage` or `chmod +x Auralis-2.1.0-linux-arm64.AppImage`.
-3. Run it: `./Auralis-2.1.0-linux-x86_64.AppImage` or `./Auralis-2.1.0-linux-arm64.AppImage`.
+2. Make it executable: `chmod +x Auralis-2.2.0-linux-x86_64.AppImage` or `chmod +x Auralis-2.2.0-linux-arm64.AppImage`.
+3. Run it: `./Auralis-2.2.0-linux-x86_64.AppImage` or `./Auralis-2.2.0-linux-arm64.AppImage`.
 4. If your system has no FUSE, run it with `--appimage-extract-and-run`.
 
 The app is not signed yet. Windows SmartScreen and macOS Gatekeeper ask for a confirmation on the first start.
